@@ -60,11 +60,23 @@
         '</span>';
     };
 
+    const fadeIn = (el) => {
+      el.classList.remove('fade-in');
+      void el.offsetWidth;
+      el.classList.add('fade-in');
+    };
+
     function renderSongPreview(song, card) {
       document.querySelectorAll('.song-card.selected').forEach(el => el.classList.remove('selected'));
       if (card) card.classList.add('selected');
 
-      coverImg.src = song.cover_url && song.cover_url.trim() !== '' ? song.cover_url : fallbackSrc;
+      const newSrc = song.cover_url && song.cover_url.trim() !== '' ? song.cover_url : fallbackSrc;
+      coverImg.classList.remove('fade-in');
+      coverImg.style.opacity = '0';
+      coverImg.onload = () => { coverImg.style.opacity = ''; fadeIn(coverImg); };
+      coverImg.onerror = () => { if (coverImg.src.endsWith(fallbackSrc)) { coverImg.style.opacity = ''; } else { coverImg.src = fallbackSrc; } };
+      coverImg.src = newSrc;
+      if (coverImg.complete && coverImg.naturalWidth) coverImg.onload();
       coverImg.alt = song.cover_url ? `${song.title} album cover` : 'No album cover available';
 
       const difficultyBlock = `
@@ -145,6 +157,8 @@
 		  </div>
 		`;
 
+		metadataBox.querySelectorAll('.song-summary, .tier-icons, .no-part, .preview-foot').forEach(fadeIn);
+
 		document.getElementById('edit-song-btn').addEventListener('click', () => {
 		  SongEditor.open(song, {
 			onSaved: (updated) => {
@@ -166,6 +180,8 @@
 
 		  downloadBtn.addEventListener('click', (e) => {
 			e.preventDefault();
+			if (downloadBtn.dataset.busy) return;
+			downloadBtn.dataset.busy = '1';
 
 			downloadBtn.style.pointerEvents = 'none';
 			downloadBtn.style.opacity = '0.6';
@@ -242,12 +258,7 @@
 
 		card.addEventListener('click', () => {
 		  if (song.locked) return;
-		  selectedSongId = song._id;
-		  renderSongPreview(song, card);
-
-		  const url = new URL(window.location);
-		  url.searchParams.set('id', song._id);
-		  window.history.replaceState({}, '', url);
+		  selectSong(song, card);
 		});
 
 		songList.appendChild(card);
@@ -287,6 +298,77 @@
 	  });
 	}
 
+    function selectSong(song, card) {
+      selectedSongId = song._id;
+      renderSongPreview(song, card);
+      const url = new URL(window.location);
+      url.searchParams.set('id', song._id);
+      window.history.replaceState({}, '', url);
+    }
+
+    const KEY_FIRST_DELAY = 400;
+    const KEY_REPEAT = 50;
+    let heldKey = null;
+    let holdTimer = null;
+    let repeatTimer = null;
+
+    const browsableCards = () => [...songList.querySelectorAll('.song-card:not(.draft)')];
+
+    function step(dir) {
+      const cards = browsableCards();
+      if (!cards.length) return;
+      const current = cards.findIndex(c => c.classList.contains('selected'));
+      let next;
+      if (current === -1) next = dir > 0 ? 0 : cards.length - 1;
+      else next = Math.min(cards.length - 1, Math.max(0, current + dir));
+      if (next === current) return;
+      const card = cards[next];
+      const song = allSongs.find(s => s._id === card.dataset.id);
+      if (!song) return;
+      selectSong(song, card);
+      card.scrollIntoView({ block: 'nearest' });
+    }
+
+    function stopHold() {
+      clearTimeout(holdTimer);
+      clearInterval(repeatTimer);
+      heldKey = null;
+    }
+
+    const typingSomewhere = (e) =>
+      document.body.classList.contains('editor-open') ||
+      e.target.closest('input, textarea, select, [contenteditable="true"]');
+
+    document.addEventListener('keydown', (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || typingSomewhere(e)) return;
+
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (e.repeat || heldKey === e.key) return;
+        stopHold();
+        heldKey = e.key;
+        const dir = e.key === 'ArrowDown' ? 1 : -1;
+        step(dir);
+        holdTimer = setTimeout(() => {
+          repeatTimer = setInterval(() => step(dir), KEY_REPEAT);
+        }, KEY_FIRST_DELAY);
+        return;
+      }
+
+      if (e.key === 'Enter' && !e.repeat) {
+        if (e.target.closest('a, button')) return;
+        const btn = metadataBox.querySelector('.download-button');
+        if (!btn) return;
+        e.preventDefault();
+        btn.click();
+      }
+    });
+
+    document.addEventListener('keyup', (e) => {
+      if (e.key === heldKey) stopHold();
+    });
+    window.addEventListener('blur', stopHold);
+
     document.querySelector('.song-toolbar').addEventListener('click', () => {
       currentSortIndex = (currentSortIndex + 1) % sortModes.length;
       renderSongs();
@@ -295,7 +377,6 @@
     fetch('/api/songs')
       .then(res => res.json())
       .then(data => {
-    console.log('Fetched songs:', data);
         allSongs = data;
         renderSongs();
       });

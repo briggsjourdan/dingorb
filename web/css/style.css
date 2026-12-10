@@ -217,6 +217,7 @@ body {
 
 #song-list {
   overflow-y: auto;
+  overflow-x: hidden;
   max-height: 782px;
   scrollbar-width: thin;
   scrollbar-color: #7c1a1a transparent;
@@ -442,4 +443,17 @@ body {
 
 .hover-text p {
   margin: 0.3rem 0;
+}
+
+@keyframes preview-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.fade-in {
+  animation: preview-fade 250ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in { animation: none; }
 }
