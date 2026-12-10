@@ -60,6 +60,53 @@
         '</span>';
     };
 
+    const LIST_MAX_HEIGHT = 782;
+
+    function fitListToRows() {
+      const cards = songList.querySelectorAll('.song-card');
+      if (cards.length < 2) return;
+      const pitch = cards[1].offsetTop - cards[0].offsetTop;
+      if (pitch <= 0) return;
+      const rows = Math.max(1, Math.floor(LIST_MAX_HEIGHT / pitch));
+      songList.style.maxHeight = `${rows * pitch}px`;
+    }
+    window.addEventListener('resize', fitListToRows);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitListToRows);
+
+    const DOWNLOAD_GAP_MS = 4000;
+    const downloadQueue = [];
+    let downloadsPausedUntil = 0;
+    let downloadTimer = null;
+
+    function startDownload(url) {
+      const tempLink = document.createElement('a');
+      tempLink.href = url;
+      document.body.appendChild(tempLink);
+      tempLink.click();
+      document.body.removeChild(tempLink);
+    }
+
+    function runDownloadQueue() {
+      if (downloadTimer || !downloadQueue.length) return;
+      const wait = Math.max(0, downloadsPausedUntil - Date.now());
+      downloadTimer = setTimeout(() => {
+        downloadTimer = null;
+        const job = downloadQueue.shift();
+        if (!job) return;
+        startDownload(job.url);
+        downloadsPausedUntil = Date.now() + DOWNLOAD_GAP_MS;
+        if (job.onStart) job.onStart();
+        runDownloadQueue();
+      }, wait);
+    }
+
+    function queueDownload(url, onStart) {
+      downloadQueue.push({ url, onStart });
+      runDownloadQueue();
+    }
+
+    const timesText = (n) => `${n.toLocaleString('en-AU')} time${n === 1 ? '' : 's'}`;
+
     const fadeIn = (el) => {
       el.classList.remove('fade-in');
       void el.offsetWidth;
@@ -104,16 +151,6 @@
         </div>
       `;
 
-		const previewLink = song.preview_url && song.preview_url.trim() !== ''
-		  ? `
-			<p>
-			  <a href="${song.preview_url}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; color: #c4302b; text-decoration: none;">
-				<i class="fab fa-youtube" style="font-size: 1.2em;"></i> <b>Preview on YouTube</b>
-			  </a>
-			</p>
-		  `
-		  : '';
-
 		const hoverNotes = song.notes && song.notes.trim() !== ''
 		  ? `
 			<hr style="border: 1px solid #444; margin: 0.5rem 0;">
@@ -125,30 +162,34 @@
 		  <div class="hover-text">
 			<p><h2><u>Additional Information</u></h2></p>
 			<p><strong>Album:</strong> ${song.album}</p>
+			<p><strong>Duration:</strong> ${song.length || '?'}</p>
 			<p><strong>Genre:</strong> ${song.genre}</p>
 			<p><strong>Rating:</strong> ${song.rating}</p>
-			${previewLink}
+			<p><strong>Downloaded:</strong> <span id="dl-count">${timesText(song.downloads || 0)}</span></p>
 			${hoverNotes}
 		  </div>
 		`;
+
+		const previewUrl = (song.preview_url || '').trim();
 
 		const isDraft = song.status === 'draft';
 		const links = (Array.isArray(song.drive_urls) ? song.drive_urls : [song.drive_url]).filter(Boolean);
 		const linkLabel = (i) => (links.length === 1 ? 'Download' : i < 2 ? `${i + 1}x` : `Link ${i + 1}`);
 		const downloadButtons = links.map((url, i) => `
 			<a href="${url}" target="_blank" rel="noopener" class="download-button" data-index="${i}">
-			  <i class="fas fa-download"></i> ${linkLabel(i)}
+			  <i class="fas fa-fw fa-download"></i> ${linkLabel(i)}
 			</a>`).join('');
 
 		metadataBox.innerHTML = `
-		  <div class="song-summary" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
-			<span><i class="fas fa-clock"></i> ${song.length || '?'}</span>
-			<span id="dl-count"><i class="fas fa-download"></i> ${(song.downloads || 0)}</span>
-			${isDraft
-			  ? `<span class="draft-badge"><i class="fas fa-pen-ruler"></i> Draft (WIP)</span>`
-			  : links.length
-			    ? downloadButtons
-			    : `<span class="draft-badge"><i class="fas fa-link-slash"></i> No download link</span>`}
+		  <div class="song-summary">
+			<div class="download-group">
+			  ${isDraft
+				? `<span class="draft-badge"><i class="fas fa-pen-ruler"></i> Draft (WIP)</span>`
+				: links.length
+				  ? downloadButtons
+				  : `<span class="draft-badge"><i class="fas fa-link-slash"></i> No download link</span>`}
+			</div>
+			${previewUrl ? `<button type="button" class="download-button preview-button" id="preview-btn"><i class="fas fa-play"></i> Preview</button>` : ''}
 		  </div>
 		  ${difficultyBlock}
 		  <div class="preview-foot">
@@ -171,44 +212,49 @@
 		  });
 		});
 
+		const previewBtn = document.getElementById('preview-btn');
+		if (previewBtn) previewBtn.addEventListener('click', (e) => VideoModal.open(previewUrl, `${song.title} - ${song.artist}`, { returnFocus: e.detail === 0 }));
+
 		const dlCounter = document.getElementById('dl-count');
 
-		metadataBox.querySelectorAll('.download-button').forEach(downloadBtn => {
+		metadataBox.querySelectorAll('.download-group .download-button').forEach(downloadBtn => {
 		  const i = Number(downloadBtn.dataset.index);
 		  const url = links[i];
-		  const doneLabel = links.length === 1 ? 'Downloaded!' : `${linkLabel(i)} Downloaded!`;
+		  const compact = links.length > 1;
+		  const busyHtml = compact
+			? `<i class="fas fa-fw fa-spinner fa-spin"></i> ${linkLabel(i)}`
+			: `<i class="fas fa-fw fa-spinner fa-spin"></i> Downloading...`;
+		  const doneHtml = compact
+			? `<i class="fas fa-fw fa-check-circle"></i> ${linkLabel(i)}`
+			: `<i class="fas fa-fw fa-check-circle"></i> Downloaded!`;
 
 		  downloadBtn.addEventListener('click', (e) => {
 			e.preventDefault();
 			if (downloadBtn.dataset.busy) return;
 			downloadBtn.dataset.busy = '1';
+			downloadBtn.classList.add('is-used');
 
 			downloadBtn.style.pointerEvents = 'none';
 			downloadBtn.style.opacity = '0.6';
-			downloadBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Downloading...`;
+			downloadBtn.innerHTML = busyHtml;
 
-			const tempLink = document.createElement('a');
-			tempLink.href = url;
-			tempLink.setAttribute('download', '');
-			document.body.appendChild(tempLink);
-			tempLink.click();
-			document.body.removeChild(tempLink);
+			queueDownload(url, () => {
+			  setTimeout(() => {
+				downloadBtn.innerHTML = doneHtml;
+				downloadBtn.style.color = '#999';
+			  }, 8000);
+			});
 
 			fetch('/api/increment-downloads', {
 			  method: 'POST',
 			  headers: { 'Content-Type': 'application/json' },
 			  body: JSON.stringify({ id: song._id })
 			}).then(() => {
-			  const current = parseInt(dlCounter.textContent.replace(/\D/g, ''), 10);
-			  dlCounter.innerHTML = `<i class="fas fa-download"></i> ${current + 1}`;
+			  song.downloads = (song.downloads || 0) + 1;
+			  dlCounter.textContent = timesText(song.downloads);
 			}).catch(err => {
 			  console.error('Failed to update download count', err);
 			});
-
-			setTimeout(() => {
-			  downloadBtn.innerHTML = `<i class="fas fa-check-circle"></i> ${doneLabel}`;
-			  downloadBtn.style.color = '#999';
-			}, 8000);
 		  });
 		});
     }
@@ -276,6 +322,7 @@
 	  });
 
 	  if (sortedSongs.length) blindsPlayed = true;
+	  fitListToRows();
 
 	  if (targetCard) {
 		setTimeout(() => {
@@ -337,6 +384,7 @@
 
     const typingSomewhere = (e) =>
       document.body.classList.contains('editor-open') ||
+      document.body.classList.contains('modal-open') ||
       e.target.closest('input, textarea, select, [contenteditable="true"]');
 
     document.addEventListener('keydown', (e) => {
@@ -357,7 +405,7 @@
 
       if (e.key === 'Enter' && !e.repeat) {
         if (e.target.closest('a, button')) return;
-        const btn = metadataBox.querySelector('.download-button');
+        const btn = metadataBox.querySelector('.download-group .download-button');
         if (!btn) return;
         e.preventDefault();
         btn.click();

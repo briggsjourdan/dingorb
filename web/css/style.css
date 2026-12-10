@@ -66,6 +66,7 @@ body {
   overflow-y: auto;
 }
 .song-card {
+  scroll-snap-align: start;
   background: rgba(28, 28, 28, 0.6);
   padding: 4px 16px 4px 16px;
   border: 1px solid #333;
@@ -218,6 +219,7 @@ body {
 #song-list {
   overflow-y: auto;
   overflow-x: hidden;
+  scroll-snap-type: y mandatory;
   max-height: 782px;
   scrollbar-width: thin;
   scrollbar-color: #7c1a1a transparent;
@@ -382,12 +384,20 @@ body {
 
 .song-summary {
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
-  gap: 1rem;
+  gap: 0.75rem;
   font-size: 1.3rem;
   font-weight: bold;
   flex-wrap: wrap;
+}
+.song-summary:has(> :only-child) {
+  justify-content: center;
+}
+.download-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
 }
 
 .song-summary span {
@@ -401,19 +411,83 @@ body {
 }
 
 .download-button {
-  display: inline-block;
-  margin-top: 0px;
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
   padding: 0.5rem 0.8rem;
-  background-color: #333;
-  color: #fff;
-  text-decoration: none;
-  border-radius: 4px;
+  font: inherit;
   font-weight: 700;
-  transition: background-color 0.2s ease;
+  color: #fff;
+  background-color: #333;
+  border: none;
+  border-radius: 4px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
-
-.download-button:hover {
-  background-color: #444444;
+.download-button i {
+  transition: color 0.15s ease;
+}
+.download-button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background-image: conic-gradient(
+    from 0deg at 0px calc(100% + 40px),
+    transparent 10deg,
+    rgba(255, 255, 255, 0.35) 18deg,
+    rgba(255, 255, 255, 0.95) 26deg,
+    rgba(255, 255, 255, 0.35) 34deg,
+    transparent 42deg
+  );
+  background-size: 90px 100%;
+  background-repeat: no-repeat;
+  background-position: -90px 0;
+}
+.download-button:hover,
+.download-button:focus-visible {
+  color: #111;
+  background-color: #a69a02;
+  outline: none;
+}
+.download-button:hover i,
+.download-button:focus-visible i {
+  color: #111;
+}
+.download-button:hover::after,
+.download-button:focus-visible::after {
+  opacity: 1;
+  animation: button-glint 2s ease-in-out infinite;
+}
+.download-button.is-used,
+.download-button.is-used:hover,
+.download-button.is-used:focus-visible {
+  color: #999;
+  background-color: #333;
+  cursor: default;
+}
+.download-button.is-used i,
+.download-button.is-used:hover i {
+  color: #999;
+}
+.download-button.is-used::after,
+.download-button.is-used:hover::after {
+  opacity: 0;
+  animation: none;
+}
+@keyframes button-glint {
+  0%   { background-position: -90px 0; }
+  50%  { background-position: calc(100% + 90px) 0; }
+  100% { background-position: -90px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .download-button:hover::after,
+  .download-button:focus-visible::after { animation: none; opacity: 0; }
 }
 
 .art-container {
@@ -457,3 +531,4 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .fade-in { animation: none; }
 }
+

@@ -40,6 +40,7 @@
   let capTimer = null;
   let failures = 0;
   let started = false;
+  let held = false;
 
   function prepare(el) {
     el.onerror = () => {
@@ -98,11 +99,25 @@
     if (document.hidden) {
       clearTimeout(capTimer);
       current.pause();
-    } else if (started) {
+    } else if (started && !held) {
       current.play().catch(() => {});
       if (MAX_CLIP_MS > 0) capTimer = setTimeout(swap, MAX_CLIP_MS);
     }
   });
+
+  window.LedBackground = {
+    pause() {
+      held = true;
+      clearTimeout(capTimer);
+      current.pause();
+    },
+    resume() {
+      held = false;
+      if (!started || document.hidden) return;
+      current.play().catch(() => {});
+      if (MAX_CLIP_MS > 0) capTimer = setTimeout(swap, MAX_CLIP_MS);
+    }
+  };
 
   prepare(next);
   swap();
