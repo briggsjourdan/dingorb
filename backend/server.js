@@ -8,6 +8,7 @@ const { connectDb } = require('./db');
 const auth = require('./auth');
 const songsRoutes = require('./routes/songs');
 const statsRoutes = require('./routes/stats');
+const potentialsRoutes = require('./routes/potentials');
 
 const app = express();
 const port = process.env.PORT || 9000;
@@ -33,6 +34,7 @@ async function startServer() {
     const db = await connectDb();
 
     app.use('/api/stats', auth.requireAdmin, statsRoutes(db));
+    app.use('/api/potentials', potentialsRoutes(db));
     app.use('/api', songsRoutes(db));
 
     app.get('*', (req, res) => {

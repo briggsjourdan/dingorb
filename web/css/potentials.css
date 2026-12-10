@@ -1,0 +1,203 @@
+.potentials-list .song-header {
+  align-items: center;
+}
+.potentials-list .song-header .title {
+  max-width: 62%;
+}
+
+.vote-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 4.2rem;
+  justify-content: flex-end;
+  padding: 0.2rem 0.35rem 0.2rem 0.5rem;
+  margin-left: 0.75rem;
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #bbb;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+.vote-btn svg {
+  width: 18px;
+  height: 16px;
+  flex: none;
+}
+.vote-btn svg path {
+  fill: transparent;
+  stroke: #8a8a8a;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  transition: fill 0.15s ease, stroke 0.15s ease;
+}
+.vote-btn:hover,
+.vote-btn:focus-visible {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+  border-color: #3a3a3a;
+  outline: none;
+}
+.vote-btn:hover svg path,
+.vote-btn:focus-visible svg path {
+  stroke: #cfc35a;
+}
+.vote-btn.voted {
+  color: #e6dc7a;
+}
+.vote-btn.voted svg path {
+  fill: #a69a02;
+  stroke: #a69a02;
+}
+.vote-btn.bump svg {
+  animation: vote-bump 260ms ease-out;
+}
+@keyframes vote-bump {
+  0%   { transform: translateY(0) scale(1); }
+  40%  { transform: translateY(-3px) scale(1.18); }
+  100% { transform: translateY(0) scale(1); }
+}
+.vote-btn:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.potentials-empty {
+  padding: 1.5rem 1rem;
+  color: #aaa;
+  font-style: italic;
+}
+
+.inline-vote {
+  color: #a69a02;
+}
+
+.pot-note-text {
+  margin: -0.4rem 0 1rem;
+  white-space: pre-line;
+  line-height: 1.5;
+  color: #ddd;
+}
+
+#pot-detail[hidden],
+#pot-welcome[hidden],
+.pot-admin [hidden] {
+  display: none !important;
+}
+.pot-title {
+  margin: 0.25rem 0 0.2rem;
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+.pot-artist {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+  font-style: italic;
+  color: #bbb;
+}
+.pot-vote-row {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+}
+.vote-btn.big {
+  min-width: 0;
+  margin: 0;
+  padding: 0.5rem 1.1rem;
+  font-size: 1.3rem;
+  color: #fff;
+  background: #333;
+  border-color: #333;
+  border-radius: 4px;
+}
+.vote-btn.big svg {
+  width: 22px;
+  height: 19px;
+}
+.vote-btn.big:hover,
+.vote-btn.big:focus-visible {
+  color: #111;
+  background: #a69a02;
+  border-color: #a69a02;
+}
+.vote-btn.big:hover svg path,
+.vote-btn.big:focus-visible svg path {
+  stroke: #111;
+}
+.vote-btn.big.voted {
+  color: #111;
+  background: #a69a02;
+  border-color: #a69a02;
+}
+.vote-btn.big.voted svg path {
+  fill: #111;
+  stroke: #111;
+}
+.vote-word {
+  font-weight: 600;
+}
+.pot-admin {
+  gap: 0.6rem;
+  margin: 0.5rem 0 1rem;
+}
+html.is-admin .pot-admin.admin-only {
+  display: flex !important;
+}
+.pot-admin .download-button {
+  font-size: 1rem;
+}
+
+.vote-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 1200;
+  transform: translateX(-50%);
+  padding: 0.6rem 1rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #eee;
+  background: #1b1b1b;
+  border: 1px solid #3a3a3a;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  animation: vote-toast-in 180ms ease-out;
+}
+@keyframes vote-toast-in {
+  from { opacity: 0; transform: translate(-50%, 6px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.ed-danger {
+  margin-right: auto;
+  padding: 0.55rem 1rem;
+  font: inherit;
+  font-weight: 700;
+  color: #ff8a8a;
+  background: transparent;
+  border: 1px solid #5a2a2a;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.ed-danger:hover { background: #3a1616; }
+.ed-start {
+  padding: 0.55rem 1rem;
+  font: inherit;
+  font-weight: 700;
+  color: #ddd;
+  background: #2c2c2c;
+  border: 1px solid #444;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.ed-start:hover { background: #383838; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vote-btn.bump svg { animation: none; }
+}

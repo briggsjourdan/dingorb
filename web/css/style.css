@@ -515,6 +515,10 @@ body {
   display: block;
 }
 
+.art-container:hover .hover-details:empty {
+  display: none;
+}
+
 .hover-text p {
   margin: 0.3rem 0;
 }

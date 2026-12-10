@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dingo's Potentials | Rock Band 3 Songs to Chart</title>
+  <meta name="description" content="Songs Dingo might chart for Rock Band 3 next. Upvote the ones you'd most like to see as customs." />
+  <link rel="canonical" href="https://www.dingorb.com/potentials/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Dingo's Customs Library" />
+  <meta property="og:title" content="Dingo's Potentials" />
+  <meta property="og:description" content="Songs Dingo might chart for Rock Band 3 next. Upvote the ones you'd most like to see as customs." />
+  <meta property="og:url" content="https://www.dingorb.com/potentials/" />
+  <meta property="og:image" content="https://www.dingorb.com/img/dingoicon.png" />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/frame.css" />
+  <link rel="stylesheet" href="/css/potentials.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" href="/img/favicon.ico">
+</head>
+<body>
+  <header class="site-nav">
+    <a class="brand" href="/"><img src="/img/dingoicon.png" alt="">Dingo's Customs</a>
+    <nav>
+      <a href="/">Library</a>
+      <a href="/potentials/" class="active">Potentials</a>
+      <a href="/about">About</a>
+    </nav>
+    <div class="nav-admin" hidden>
+      <a href="/dashboard/">Dashboard</a>
+      <a href="#" class="logout-link">Log out</a>
+    </div>
+  </header>
+
+  <div class="stage">
+    <div class="bg-wallpaper">
+      <video muted playsinline preload="auto"></video>
+      <video muted playsinline preload="auto"></video>
+    </div>
+
+  <main>
+    <div class="container">
+      <div class="toolbar-wrapper">
+        <h1 class="page-title"><a href="/potentials/">DINGO'S POTENTIALS</a></h1>
+        <div class="song-toolbar" id="potentials-toolbar" role="button" tabindex="0">
+          <p id="sort-summary">
+            <i class="fas fa-sort"></i> VIEWING ALL ## POTENTIALS, SORTED BY <span id="sort-label">MOST VOTES</span>
+          </p>
+        </div>
+        <div id="song-list" class="song-grid potentials-list"></div>
+      </div>
+
+      <div class="song-preview potentials-panel">
+        <div class="art-container" id="pot-art">
+          <img class="artwork" src="/img/potentialcover.jpg" alt="" />
+        </div>
+        <div class="metadata" id="pot-info">
+          <div id="pot-welcome">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <h2 style="margin: 0;">Welcome to Dingo's Potentials & Requests</h2>
+            <img src="/img/dingoicon.png" alt="" style="width: 72px; height: 72px; border-radius: 50%;">
+          </div>
+          <p>This list is an extension of songs I've either thought about or would love to chart one day.</p>
+          <ul>
+            <li>Use <span class="inline-vote">&#9650;</span> to upvote a song. Upvoted songs express support and can influence it to be charted</li>
+            <li>Upvotes are not an indicator of certainty</li>
+            <li>Likelihood increases if multitrack files are available, or possible to collaborate</li>
+            <li>Once a potential starts being charted, it will move to the Library as a WIP</li>
+            <li>Songs or requests not on this list might immediately become a WIP</li>
+          </ul>
+          <p style="font-size: 0.8em; opacity: 0.8;">Disclaimer: Dingo is much busy in real life! This list will be visited semi-regularly. Authoring takes a lot of time.</p>
+          </div>
+          <div id="pot-detail" hidden></div>
+          <div class="pot-admin admin-only">
+            <button type="button" class="download-button" id="add-potential"><i class="fas fa-plus"></i> Add potential</button>
+            <button type="button" class="download-button" id="edit-potential" hidden><i class="fas fa-pen"></i> Edit</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  </div>
+
+  <script src="/js/nav.js"></script>
+  <script src="/js/background.js"></script>
+  <script src="/js/potentials.js"></script>
+</body>
+</html>
