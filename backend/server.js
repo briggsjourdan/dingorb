@@ -15,6 +15,9 @@ const WEB_DIR = path.join(__dirname, '..', 'web');
 
 app.set('trust proxy', 1);
 
+app.get('/health', (_req, res) => res.sendStatus(204));
+app.head('/health', (_req, res) => res.sendStatus(204));
+
 app.use(cors());
 app.use(express.json());
 
