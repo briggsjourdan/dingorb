@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Log in · Dingo's Customs</title>
+  <link rel="stylesheet" href="/css/frame.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" href="/img/favicon.ico">
+</head>
+<body>
+  <header class="site-nav">
+    <a class="brand" href="/"><img src="/img/dingoicon.png" alt="">Dingo's Customs</a>
+    <nav>
+      <a href="/">Library</a>
+      <a href="/about">About</a>
+    </nav>
+  </header>
+
+  <div class="stage">
+    <div class="bg-wallpaper">
+      <video muted playsinline preload="auto"></video>
+      <video muted playsinline preload="auto"></video>
+    </div>
+
+    <main class="login-main">
+      <form class="login-card" id="login-form">
+        <h1 class="page-title">LOG IN</h1>
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" autocomplete="current-password" required autofocus>
+        <button type="submit" id="login-button">Log in</button>
+        <p class="login-error" id="login-error" role="alert"></p>
+      </form>
+    </main>
+  </div>
+
+  <script src="/js/background.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>

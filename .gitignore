@@ -1,0 +1,6 @@
+node_modules/
+.env
+backend/uploads/
+video-src/
+*.bat
+*.zip

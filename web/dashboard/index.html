@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Dashboard · Dingo's Customs</title>
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/frame.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" href="/img/favicon.ico">
+</head>
+<body>
+  <header class="site-nav">
+    <a class="brand" href="/"><img src="/img/dingoicon.png" alt="">Dingo's Customs</a>
+    <nav>
+      <a href="/">Library</a>
+      <a href="/about">About</a>
+    </nav>
+    <div class="nav-admin" hidden>
+      <a href="/dashboard/" class="active">Dashboard</a>
+      <a href="#" class="logout-link">Log out</a>
+    </div>
+  </header>
+
+  <div class="stage">
+    <div class="bg-wallpaper">
+      <video muted playsinline preload="auto"></video>
+      <video muted playsinline preload="auto"></video>
+    </div>
+
+  <main>
+    <h1 class="page-title">DINGO'S DASHBOARD</h1>
+    <div id="admin-panel" style="display: none;">
+      <div class="container">
+
+        <div id="summary-stats" class="dashboard-summary-row">
+          <div class="stat-box">
+            <h3><i class="fas fa-download"></i> Total Downloads</h3>
+            <p id="total-downloads">–</p>
+          </div>
+          <div class="stat-box">
+            <h3><i class="fas fa-chart-line"></i> Avg. per Song</h3>
+            <p id="avg-downloads">–</p>
+          </div>
+          <div class="stat-box">
+            <h3><i class="fas fa-calendar-day"></i> Last 24 hours</h3>
+            <p id="today-downloads">–</p>
+          </div>
+          <div class="stat-box">
+            <h3><i class="fas fa-calendar-alt"></i> Last 30 days</h3>
+            <p id="month-downloads">–</p>
+          </div>
+        </div>
+
+        <section class="panel-box stats-panel">
+          <div class="stats-head">
+            <div class="pills" role="tablist">
+              <button type="button" class="pill active" data-view="downloads" role="tab" aria-selected="true">
+                <i class="fas fa-fire"></i> Top Downloads
+              </button>
+              <button type="button" class="pill" data-view="daily" role="tab" aria-selected="false">
+                <i class="fas fa-star"></i> Top Songs by Day
+              </button>
+            </div>
+            <div class="month-nav" id="month-nav" hidden>
+              <button type="button" id="month-prev" aria-label="Previous month"><i class="fas fa-chevron-left"></i></button>
+              <span id="month-label">–</span>
+              <button type="button" id="month-next" aria-label="Next month"><i class="fas fa-chevron-right"></i></button>
+            </div>
+          </div>
+
+          <div class="stats-view" id="view-downloads">
+            <div class="chart-col">
+              <p class="chart-title">Top 10 songs by all-time downloads</p>
+              <div class="chart-box"><canvas id="downloads-chart" aria-label="Bar chart of the top 10 songs by downloads"></canvas></div>
+              <p class="chart-note">Download counts include your manual adjustments.</p>
+            </div>
+            <ol id="top-downloads" class="data-list scroll-list"></ol>
+          </div>
+
+          <div class="stats-view" id="view-daily" hidden>
+            <div class="chart-col">
+              <p class="chart-title" id="daily-title">Downloads per day</p>
+              <div class="chart-box"><canvas id="daily-chart" aria-label="Bar chart of downloads per day"></canvas></div>
+              <p class="chart-note">Downloads made through this site only (manual adjustments aren't dated).</p>
+            </div>
+            <ol id="top-daily" class="data-list scroll-list"></ol>
+          </div>
+        </section>
+
+        <section class="panel-box drafts-panel">
+          <h3><i class="fas fa-pen-ruler"></i> Drafts (WIP)</h3>
+          <ol id="drafts-list" class="data-list"></ol>
+        </section>
+
+<section class="panel-box add-panel">
+  <h3><i class="fas fa-upload"></i> Add a New Song</h3>
+  <div class="add-options">
+    <div id="drop-zone" class="drop-zone" role="button" tabindex="0">
+      <i class="fas fa-file-import"></i>
+      <strong id="drop-message">Drop an .rbproj here or click to choose</strong>
+      <span>Title, artist, album, genre, year and difficulties fill in automatically. You add the rest.</span>
+      <input type="file" id="rbproj" accept=".rbproj" hidden>
+    </div>
+    <div class="add-or">or</div>
+    <button type="button" class="add-manual" id="add-manual">
+      <i class="fas fa-keyboard"></i>
+      <strong>Enter details manually</strong>
+      <span>For WIPs without a Magma project yet.</span>
+    </button>
+  </div>
+</section>
+
+    </div>
+</div>
+  </main>
+  </div>
+
+  <script src="/js/nav.js"></script>
+  <script src="/js/background.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="/js/song-editor.js"></script>
+  <script src="/js/dashboard.js"></script>
+
+</body>
+</html>

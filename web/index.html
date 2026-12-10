@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dingo's Customs Library | Rock Band 3 Custom Songs</title>
+  <meta name="description" content="Rock Band 3 customs authored by Dingo: full-band charts with Pro Keys, harmonies and multitrack audio, from pop-rock to worship and world music. Downloads in rb3con format." />
+  <link rel="canonical" href="https://www.dingorb.com/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Dingo's Customs Library" />
+  <meta property="og:title" content="Dingo's Customs Library" />
+  <meta property="og:description" content="Rock Band 3 customs authored by Dingo: full-band charts with Pro Keys, harmonies and multitrack audio, from pop-rock to worship and world music. Downloads in rb3con format." />
+  <meta property="og:url" content="https://www.dingorb.com/" />
+  <meta property="og:image" content="https://www.dingorb.com/img/dingoicon.png" />
+  <meta name="twitter:card" content="summary" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Dingo's Customs",
+    "alternateName": ["Dingo's Customs Library", "DingoRB"],
+    "url": "https://www.dingorb.com/"
+  }
+  </script>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/frame.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" href="/img/favicon.ico">
+</head>
+<body>
+  <header class="site-nav">
+    <a class="brand" href="/"><img src="/img/dingoicon.png" alt="">Dingo's Customs</a>
+    <nav>
+      <a href="/" class="active">Library</a>
+      <a href="/about">About</a>
+    </nav>
+    <div class="nav-admin" hidden>
+      <a href="/dashboard/">Dashboard</a>
+      <a href="#" class="logout-link">Log out</a>
+    </div>
+  </header>
+
+  <div class="stage">
+    <div class="bg-wallpaper">
+      <video muted playsinline preload="auto"></video>
+      <video muted playsinline preload="auto"></video>
+    </div>
+
+  <main>
+    <div class="container">
+      <div class="toolbar-wrapper">
+        <h1 class="page-title"><a href="/">DINGO'S CUSTOMS LIBRARY</a></h1>
+        <div class="song-toolbar">
+          <p id="sort-summary">
+            <i class="fas fa-sort"></i> VIEWING ALL ## SONGS, SORTED BY <span id="sort-label">DEFAULT</span>
+          </p>
+        </div>
+        <div id="song-list" class="song-grid"></div>
+      </div>
+
+      <div class="song-preview">
+		  <div class="art-container">
+			<img id="cover" class="artwork" src="/img/albumcover.png" alt="Album Art" />
+			<div class="hover-details" id="hover-details"></div>
+		  </div>
+		  <div class="metadata" id="metadata">
+			<div id="info-default">
+				  <div id="info-default" style="display: flex; align-items: center; gap: 12px;">
+				  <h2 style="margin: 0;">Welcome to Dingo's Customs Library</h2>
+				  <img src="/img/dingoicon.png" alt="" style="width: 72px; height: 72px; border-radius: 50%;">
+				</div>
+				<p>Select a song from the list to see its details including download/chart preview links.</p>
+				<ul>
+				  <li>New tracks added regularly, bookmark for regular updates</li>
+				  <li>All customs in .rb3con format and hosted on Google Drive</li>
+				  <li>Hover over the album cover for additional information</li>
+				  <li>Works in progress now added! They will be published once ready. There might be a few WIPs but no expected timeline, please nudge for your favourite</li>
+				</ul>
+				<p style="font-size: 0.8em; opacity: 0.8;">Created by Dingo. Not affiliated with Harmonix or Rock Band.</p>
+			  </div>
+		  </div>
+		</div>
+    </div>
+  </main>
+  </div>
+
+  <script src="/js/nav.js"></script>
+  <script src="/js/background.js"></script>
+  <script src="/js/song-editor.js"></script>
+  <script src="/js/library.js"></script>
+
+</body>
+</html>
