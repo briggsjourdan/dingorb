@@ -92,6 +92,7 @@ module.exports = (db) => {
           artist: p.artist,
           year: p.year || 0,
           notes: p.notes || '',
+          deezer: p.deezer ? { status: p.deezer.status, label: p.deezer.label || '', link: p.deezer.link || '' } : null,
           dateAdded: p.dateAdded,
           votes: counts[id] || 0,
           voted: mine.has(id)
@@ -158,8 +159,15 @@ module.exports = (db) => {
     if (error) return res.status(400).json({ error });
     if (!Object.keys(value).length) return res.status(400).json({ error: 'Nothing to change' });
     try {
+      const _id = new ObjectId(id);
+      const before = await potentials.findOne({ _id });
+      if (!before) return res.status(404).json({ error: 'Song not found' });
+      const renamed = ('title' in value && value.title !== before.title) || ('artist' in value && value.artist !== before.artist);
+      if (renamed && before.deezer && !['manual', 'off'].includes(before.deezer.status)) {
+        await potentials.updateOne({ _id }, { $unset: { deezer: '' } });
+      }
       const updated = await potentials.findOneAndUpdate(
-        { _id: new ObjectId(id) },
+        { _id },
         { $set: value },
         { returnDocument: 'after' }
       );
@@ -201,7 +209,8 @@ module.exports = (db) => {
         status: 'draft',
         downloads: 0,
         drive_urls: [],
-        dateUpdated: new Date()
+        dateUpdated: new Date(),
+        ...(p.deezer && p.deezer.id ? { deezer: p.deezer } : {})
       };
       const { insertedId } = await songs.insertOne(draft);
       await potentials.deleteOne({ _id: potentialId });

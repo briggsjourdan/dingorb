@@ -201,3 +201,6 @@ html.is-admin .pot-admin.admin-only {
 @media (prefers-reduced-motion: reduce) {
   .vote-btn.bump svg { animation: none; }
 }
+.pot-preview-grid {
+  grid-template-columns: 2fr 1fr;
+}

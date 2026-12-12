@@ -28,8 +28,8 @@
     <nav>
       <a href="/">Library</a>
       <a href="/potentials/" class="active">Potentials</a>
-      <a href="/about">About</a>
     </nav>
+    <a href="/about" class="nav-about">About</a>
     <div class="nav-admin" hidden>
       <a href="/dashboard/">Dashboard</a>
       <a href="#" class="logout-link">Log out</a>
@@ -61,18 +61,17 @@
         <div class="metadata" id="pot-info">
           <div id="pot-welcome">
           <div style="display: flex; align-items: center; gap: 12px;">
-            <h2 style="margin: 0;">Welcome to Dingo's Potentials & Requests</h2>
+            <h2 style="margin: 0;">Welcome to Dingo's Potentials</h2>
             <img src="/img/dingoicon.png" alt="" style="width: 72px; height: 72px; border-radius: 50%;">
           </div>
-          <p>This list is an extension of songs I've either thought about or would love to chart one day.</p>
+          <p>Songs I've planned, thought about or would love to chart one day, but haven't had the time or energy for yet.</p>
           <ul>
-            <li>Use <span class="inline-vote">&#9650;</span> to upvote a song. Upvoted songs express support and can influence it to be charted</li>
-            <li>Upvotes are not an indicator of certainty</li>
-            <li>Likelihood increases if multitrack files are available, or possible to collaborate</li>
-            <li>Once a potential starts being charted, it will move to the Library as a WIP</li>
-            <li>Songs or requests not on this list might immediately become a WIP</li>
+            <li>Tap the <span class="inline-vote">&#9650;</span> to upvote a song you'd like to see charted</li>
+            <li>One vote per song. Tap again to take it back</li>
+            <li>The most wanted songs get a nudge up my list, but there are no promises or timelines</li>
+            <li>Once I start charting a song, it moves to the Library as a WIP</li>
           </ul>
-          <p style="font-size: 0.8em; opacity: 0.8;">Disclaimer: Dingo is much busy in real life! This list will be visited semi-regularly. Authoring takes a lot of time.</p>
+          <p style="font-size: 0.8em; opacity: 0.8;">Created by Dingo. Not affiliated with Harmonix or Rock Band.</p>
           </div>
           <div id="pot-detail" hidden></div>
           <div class="pot-admin admin-only">
@@ -86,6 +85,7 @@
   </div>
 
   <script src="/js/nav.js"></script>
+  <script src="/js/player.js"></script>
   <script src="/js/background.js"></script>
   <script src="/js/potentials.js"></script>
 </body>

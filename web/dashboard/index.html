@@ -17,8 +17,8 @@
     <nav>
       <a href="/">Library</a>
       <a href="/potentials/">Potentials</a>
-      <a href="/about">About</a>
     </nav>
+    <a href="/about" class="nav-about">About</a>
     <div class="nav-admin" hidden>
       <a href="/dashboard/" class="active">Dashboard</a>
       <a href="#" class="logout-link">Log out</a>
@@ -94,6 +94,25 @@
         <section class="panel-box drafts-panel">
           <h3><i class="fas fa-pen-ruler"></i> Drafts (WIP)</h3>
           <ol id="drafts-list" class="data-list"></ol>
+        </section>
+
+        <section class="panel-box previews-panel">
+          <div class="pv-head">
+            <h3><i class="fas fa-headphones"></i> Deezer Previews</h3>
+            <div class="pv-actions">
+              <button type="button" class="pv-btn primary" id="pv-match"><i class="fas fa-wand-magic-sparkles"></i> Match unchecked songs</button>
+              <button type="button" class="pv-btn" id="pv-recheck"><i class="fas fa-rotate"></i> Re-check all</button>
+            </div>
+          </div>
+          <p class="pv-summary" id="pv-summary">Loading…</p>
+          <div class="pv-progress" id="pv-progress" hidden><span></span></div>
+          <div class="pills pv-filters" role="tablist">
+            <button type="button" class="pill active" data-filter="attention">Needs attention</button>
+            <button type="button" class="pill" data-filter="matched">Matched</button>
+            <button type="button" class="pill" data-filter="off">Turned off</button>
+            <button type="button" class="pill" data-filter="all">All</button>
+          </div>
+          <ol id="pv-list" class="data-list scroll-list pv-list"></ol>
         </section>
 
 <section class="panel-box add-panel">

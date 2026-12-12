@@ -213,7 +213,10 @@
 		});
 
 		const previewBtn = document.getElementById('preview-btn');
-		if (previewBtn) previewBtn.addEventListener('click', (e) => VideoModal.open(previewUrl, `${song.title} - ${song.artist}`, { returnFocus: e.detail === 0 }));
+		if (previewBtn) previewBtn.addEventListener('click', (e) => {
+		  if (window.DingoPlayer) DingoPlayer.pause();
+		  VideoModal.open(previewUrl, `${song.title} - ${song.artist}`, { returnFocus: e.detail === 0 });
+		});
 
 		const dlCounter = document.getElementById('dl-count');
 
@@ -348,6 +351,13 @@
     function selectSong(song, card) {
       selectedSongId = song._id;
       renderSongPreview(song, card);
+      if (window.DingoPlayer) {
+        const cards = browsableCards();
+        const i = cards.indexOf(card);
+        const ver = (s) => (s && s.deezer && (s.deezer.status === 'off' ? 'off' : s.deezer.id)) || '';
+        const next = i === -1 ? [] : [cards[i - 1], cards[i + 1]].filter(Boolean).map(c => ({ id: c.dataset.id, v: ver(allSongs.find(x => x._id === c.dataset.id)) }));
+        DingoPlayer.cue('song', song._id, { title: song.title, artist: song.artist, next, v: ver(song) });
+      }
       const url = new URL(window.location);
       url.searchParams.set('id', song._id);
       window.history.replaceState({}, '', url);
@@ -416,6 +426,13 @@
       if (e.key === heldKey) stopHold();
     });
     window.addEventListener('blur', stopHold);
+
+    songList.addEventListener('mouseover', (e) => {
+      const card = e.target.closest('.song-card:not(.draft)');
+      if (!card || !window.DingoPlayer) return;
+      const s = allSongs.find(x => x._id === card.dataset.id);
+      DingoPlayer.prefetchSoon('song', card.dataset.id, s && s.deezer ? (s.deezer.status === 'off' ? 'off' : s.deezer.id) : '');
+    });
 
     document.querySelector('.song-toolbar').addEventListener('click', () => {
       currentSortIndex = (currentSortIndex + 1) % sortModes.length;

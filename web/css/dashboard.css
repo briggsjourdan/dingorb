@@ -453,3 +453,199 @@ form.song-upload {
 @media (max-width: 800px) {
   .add-options { grid-template-columns: 1fr; }
 }
+
+.previews-panel {
+  flex: none;
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 2rem;
+  padding: 1.25rem 1.25rem 1.5rem;
+}
+.pv-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.pv-head h3 {
+  margin: 0;
+}
+.pv-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+.pv-btn {
+  padding: 0.45rem 0.9rem;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ddd;
+  background: #262626;
+  border: 1px solid #3a3a3a;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.pv-btn:hover:not(:disabled) {
+  color: #fff;
+  border-color: #666;
+}
+.pv-btn.primary {
+  color: #111;
+  background: #ffdd00;
+  border-color: #ffdd00;
+}
+.pv-btn.primary:hover:not(:disabled) {
+  color: #111;
+  background: #ffe84d;
+}
+.pv-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.pv-btn.small {
+  padding: 0.3rem 0.6rem;
+  font-size: 0.78rem;
+}
+.pv-summary {
+  margin: 0.9rem 0 0.75rem;
+  color: #aaa;
+  font-size: 0.9rem;
+}
+.pv-summary strong {
+  color: #fff;
+}
+.pv-progress {
+  height: 4px;
+  margin-bottom: 0.9rem;
+  background: #2a2a2a;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.pv-progress[hidden] {
+  display: none;
+}
+.pv-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: #27b863;
+  transition: width 0.3s ease;
+}
+.pv-filters {
+  margin-bottom: 0.75rem;
+}
+.pv-filters .pill {
+  padding: 0.35rem 0.9rem;
+  font-size: 0.82rem;
+}
+.pv-list li {
+  gap: 0.75rem;
+}
+.pv-list .song-entry {
+  flex: 0 0 240px;
+  min-width: 0;
+}
+.pv-list .song-text {
+  min-width: 0;
+}
+.pv-list .song-text .title,
+.pv-list .song-text .artist {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.pv-draft {
+  margin-left: 0.3rem;
+  padding: 0 0.3rem;
+  font-size: 0.65rem;
+  color: #111;
+  background: #f39c12;
+  border-radius: 3px;
+  vertical-align: middle;
+}
+.pv-match {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  flex: 1;
+  min-width: 0;
+}
+.pv-chip {
+  padding: 0.1rem 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.pv-chip.ok { color: #0d2e1a; background: #27b863; }
+.pv-chip.warn { color: #2b1c00; background: #f39c12; }
+.pv-chip.bad { color: #fff; background: #a33a3a; }
+.pv-chip.muted { color: #bbb; background: #333; }
+.pv-found {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #9a9a9a;
+  font-size: 0.8rem;
+  text-decoration: none;
+}
+.pv-found:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+.pv-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex: none;
+}
+.pv-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  color: #ccc;
+  background: #262626;
+  border: 1px solid #3a3a3a;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.pv-icon:hover:not(:disabled) {
+  color: #fff;
+  border-color: #666;
+}
+.pv-icon:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.pv-link {
+  width: 190px;
+  padding: 0.3rem 0.5rem;
+  font: inherit;
+  font-size: 0.78rem;
+  color: #eee;
+  background: #111;
+  border: 1px solid #3a3a3a;
+  border-radius: 6px;
+}
+.pv-link:focus {
+  outline: none;
+  border-color: #ffdd00;
+}
+.pv-link.error::placeholder {
+  color: #ff7b7b;
+}
+.pv-link.error {
+  border-color: #a33a3a;
+}
+@media (max-width: 1100px) {
+  .pv-list li { flex-wrap: wrap; }
+  .pv-tools { width: 100%; }
+}

@@ -173,8 +173,23 @@
     fadeIn(detail);
   }
 
+  const potVer = (item) => {
+    const d = item && item.deezer;
+    if (!d) return '';
+    if (d.status === 'off') return 'off';
+    const m = /track\/(\d+)/.exec(d.link || '');
+    return m ? m[1] : d.status;
+  };
+
+  songList.addEventListener('mouseover', (e) => {
+    const card = e.target.closest('.song-card');
+    if (!card || !card.dataset.id || !window.DingoPlayer) return;
+    DingoPlayer.prefetchSoon('potential', card.dataset.id, potVer(items.find(x => x._id === card.dataset.id)));
+  });
+
   function select(item) {
     selectedId = item._id;
+    if (window.DingoPlayer) DingoPlayer.cue('potential', item._id, { title: item.title, artist: item.artist, v: potVer(item) });
     songList.querySelectorAll('.song-card').forEach(c => c.classList.toggle('selected', c.dataset.id === item._id));
     renderPanel();
   }
@@ -262,6 +277,13 @@
     return data;
   }
 
+  function deezerText(d) {
+    if (!d) return 'auto-matched from the title and artist';
+    if (d.status === 'off') return 'turned off';
+    if (d.status === 'none') return 'no match found on Deezer';
+    return `${d.status === 'manual' ? 'set by you' : 'auto-matched'}: ${d.label}`;
+  }
+
   function openEditor(item) {
     closeEditor();
     const creating = !item;
@@ -289,6 +311,19 @@
             <legend>Dingo's note <small>shown to visitors under the artist</small></legend>
             <textarea name="notes" rows="4" placeholder="Might chart this once the stems are out. Requested by ...">${esc(p.notes)}</textarea>
           </fieldset>
+          ${creating ? '' : `<fieldset>
+            <legend>Preview <small>${esc(deezerText(p.deezer))}</small></legend>
+            <div class="ed-grid pot-preview-grid">
+              <label class="ed-field"><span>Deezer track link (leave blank to keep)</span><input name="deezer" placeholder="https://www.deezer.com/track/..."></label>
+              <label class="ed-field"><span>Preview</span>
+                <select name="deezerMode">
+                  <option value="keep">Keep as is</option>
+                  <option value="auto">Auto-match again</option>
+                  <option value="off"${p.deezer && p.deezer.status === 'off' ? ' selected' : ''}>Off</option>
+                </select>
+              </label>
+            </div>
+          </fieldset>`}
         </div>
         <footer class="ed-foot">
           ${creating ? '<span class="ed-check"></span>' : '<button type="button" class="ed-danger">Delete</button><button type="button" class="ed-start" title="Move this song to the Library as a draft">Start charting</button>'}
@@ -324,8 +359,25 @@
           items.push(added);
           selectedId = added._id;
         } else {
+          const renamed = values().title !== p.title || values().artist !== p.artist;
           const saved = await send(`/api/potentials/${encodeURIComponent(p._id)}`, 'PATCH', values());
+          if (renamed && p.deezer && !['manual', 'off'].includes(p.deezer.status)) p.deezer = null;
           Object.assign(p, { title: saved.title, artist: saved.artist, year: saved.year || 0, notes: saved.notes || '' });
+          const link = form.elements.deezer.value.trim();
+          const mode = form.elements.deezerMode.value;
+          const wasOff = p.deezer && p.deezer.status === 'off';
+          let preview = null;
+          if (link) preview = { link };
+          else if (mode === 'auto') preview = { link: null };
+          else if (mode === 'off' && !wasOff) preview = { off: true };
+          if (preview) {
+            const r = await send(`/api/preview/potential/${encodeURIComponent(p._id)}`, 'PUT', preview);
+            p.deezer = r.deezer;
+          }
+          if (window.DingoPlayer) {
+            DingoPlayer.forget('potential', p._id);
+            if (selectedId === p._id) { DingoPlayer.stop(); DingoPlayer.cue('potential', p._id, { title: p.title, artist: p.artist, v: potVer(p) }); }
+          }
         }
         closeEditor();
         render();

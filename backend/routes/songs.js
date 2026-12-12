@@ -172,6 +172,13 @@ module.exports = (db) => {
     if (Object.keys(changes).length === 0) return res.status(400).json({ error: 'Nothing to change' });
 
     try {
+      if ('title' in changes || 'artist' in changes) {
+        const before = await songs.findOne({ _id: new ObjectId(id) });
+        const renamed = before && ((('title' in changes) && changes.title !== before.title) || (('artist' in changes) && changes.artist !== before.artist));
+        if (renamed && before.deezer && !['manual', 'off'].includes(before.deezer.status)) {
+          await songs.updateOne({ _id: before._id }, { $unset: { deezer: '' } });
+        }
+      }
       const updated = await songs.findOneAndUpdate(
         { _id: new ObjectId(id) },
         { $set: changes },
